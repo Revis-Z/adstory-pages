@@ -1,0 +1,253 @@
+:root {
+  color-scheme: light;
+  --ink: #232122;
+  --muted: #625b5e;
+  --paper: #fcfaf7;
+  --white: #fff;
+  --accent: #a0193e;
+  --accent-dark: #7e0e2d;
+  --accent-light: #f9ecef;
+  --line: #e7ded9;
+  --text-width: 46rem;
+  --site-width: 68rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.7rem;
+  left: var(--gutter);
+  padding: 0.55rem 0.8rem;
+  background: var(--white);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.masthead,
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  max-width: var(--site-width);
+  margin-inline: auto;
+  padding: 1.05rem var(--gutter);
+}
+
+.wordmark {
+  color: var(--ink);
+  font-size: 1.42rem;
+  font-weight: 760;
+  letter-spacing: -0.055em;
+  text-decoration: none;
+}
+
+.wordmark span {
+  color: var(--accent);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.45rem;
+}
+
+nav a {
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.35rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--accent-dark);
+  background: var(--accent-light);
+}
+
+.content {
+  max-width: calc(var(--text-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(2.8rem, 8vw, 5.25rem) var(--gutter) clamp(4rem, 10vw, 7rem);
+}
+
+.intro {
+  padding-bottom: 2rem;
+  margin-bottom: 2.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.7rem, 8vw, 4.65rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.047em;
+}
+
+h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.19rem, 3vw, 1.45rem);
+  line-height: 1.3;
+  letter-spacing: -0.022em;
+}
+
+p,
+ul {
+  margin: 0 0 0.95rem;
+}
+
+ul {
+  padding-left: 1.4rem;
+}
+
+li + li {
+  margin-top: 0.65rem;
+}
+
+.updated {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.lede {
+  max-width: 40rem;
+  margin: 1.15rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2.5vw, 1.22rem);
+}
+
+article section + section {
+  margin-top: 2.35rem;
+}
+
+.contact-panel {
+  padding: clamp(1.1rem, 4vw, 1.7rem);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--white);
+}
+
+.contact-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.button {
+  display: inline-block;
+  margin: 0.5rem 0 0.7rem;
+  padding: 0.59rem 0.95rem;
+  border-radius: 0.4rem;
+  color: var(--white);
+  background: var(--accent);
+  font-weight: 660;
+  text-decoration: none;
+}
+
+.button:hover {
+  color: var(--white);
+  background: var(--accent-dark);
+}
+
+details {
+  padding-block: 0.72rem;
+  border-bottom: 1px solid var(--line);
+}
+
+summary {
+  padding: 0.18rem 0.25rem;
+  cursor: pointer;
+  font-weight: 660;
+}
+
+summary::marker {
+  color: var(--accent);
+}
+
+details p {
+  margin: 0.65rem 0.25rem 0.3rem;
+}
+
+.page-links {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.page-links a {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--white);
+  text-decoration: none;
+}
+
+.page-links strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.page-links span {
+  color: var(--muted);
+}
+
+.site-footer {
+  padding-top: 1.35rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 28rem) {
+  .masthead {
+    column-gap: 0.45rem;
+  }
+
+  nav {
+    gap: 0.15rem;
+  }
+
+  nav a {
+    padding-inline: 0.42rem;
+  }
+}
